@@ -23,9 +23,9 @@ load_dotenv(BASE.parent / ".env")
 
 PROVIDER = os.getenv("PROVIDER", "gemini").strip().lower()
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip()
 # Modelos de respaldo separados por comas (se usan si el principal está saturado)
-GEMINI_FALLBACK = [m.strip() for m in os.getenv("GEMINI_FALLBACK", "gemini-flash-latest").split(",")]
+GEMINI_FALLBACK = [m.strip() for m in os.getenv("GEMINI_FALLBACK", "gemini-3.8-flash,gemini-3.5-flash-lite").split(",")]
 DB = BASE.parent / "makiwan.db"
 
 TIPOS_IMAGEN = {"image/jpeg", "image/png", "image/webp"}
