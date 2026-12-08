@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makiwan – Vitrina IA para artesanos de Cusco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f5f3f0; --ink:#1f1a17; --muted:#5d5550; --line:#dcd6cf;
+  --grana:#a3203a; --grana-ink:#ffffff; --anil:#1e3a5f; --maiz:#d99a1e; --qolle:#4f6b3a;
+  --focus:#1e3a5f;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171412; --surface:#221e1b; --ink:#f2ede8; --muted:#b5aca5; --line:#3a3330;
+    --grana:#e0566f; --grana-ink:#1a0b0f; --anil:#8db3e2; --maiz:#e8b54b; --qolle:#9dbb82;
+    --focus:#8db3e2; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171412; --surface:#221e1b; --ink:#f2ede8; --muted:#b5aca5; --line:#3a3330;
+  --grana:#e0566f; --grana-ink:#1a0b0f; --anil:#8db3e2; --maiz:#e8b54b; --qolle:#9dbb82;
+  --focus:#8db3e2; color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0}
+.pallay{height:22px;background:
+  linear-gradient(135deg,var(--grana) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(225deg,var(--grana) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(315deg,var(--anil) 25%,transparent 25%) 0 0/22px 22px,
+  linear-gradient(45deg,var(--anil) 25%,var(--maiz) 25%) 0 0/22px 22px;}
+.wrap{max-width:600px;margin:0 auto;padding:24px 20px 56px}
+header h1{font-size:clamp(2.6rem,9vw,3.6rem);font-weight:800;letter-spacing:-.02em;color:var(--grana)}
+header p{margin:.4rem 0 0;font-size:1.15rem;color:var(--muted);max-width:32ch}
+section{margin-top:32px}
+h2{font-size:1.45rem;font-weight:600;margin-bottom:12px}
+.step{display:flex;gap:12px;align-items:baseline}
+.step b{font-family:"Bricolage Grotesque",sans-serif;color:var(--grana);font-size:1.45rem}
+.foto{display:block;border:2px dashed var(--line);border-radius:16px;background:var(--surface);min-height:220px;cursor:pointer;position:relative;overflow:hidden}
+.foto:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.foto input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.foto .vacio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:220px;padding:20px;text-align:center;color:var(--muted)}
+.foto .vacio strong{color:var(--ink);font-size:1.2rem}
+.foto img{display:block;width:100%;max-height:380px;object-fit:contain;background:var(--surface)}
+label.campo{display:block;margin-bottom:14px;font-weight:700}
+label.campo span{display:block;font-weight:400;color:var(--muted);font-size:.95rem}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:6px}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.fila{grid-template-columns:1fr}}
+button,.btn{font:inherit;font-weight:700;border-radius:12px;padding:16px 20px;border:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.principal{background:var(--grana);color:var(--grana-ink);width:100%;font-size:1.2rem;min-height:60px}
+.principal:disabled{opacity:.55;cursor:not-allowed}
+.secundario{background:transparent;color:var(--ink);border-color:var(--line)}
+.chico{padding:8px 14px;font-size:.95rem;border-radius:10px}
+.acciones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.acciones .secundario{flex:1}
+.estado{margin-top:16px;padding:16px;border-radius:12px;background:var(--surface);display:none}
+.estado.visible{display:block}
+.estado.error{border-left:4px solid var(--grana)}
+.resultado{display:none}
+.resultado.visible{display:block}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tabs button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;margin-bottom:-2px;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--grana)}
+.precio{border-radius:16px;padding:20px;background:var(--surface);border-left:6px solid var(--maiz)}
+.precio .monto{font-family:"Bricolage Grotesque",sans-serif;font-size:2.4rem;font-weight:800;line-height:1.1}
+.precio .rango{color:var(--muted);margin-top:4px}
+.precio details{margin-top:12px}
+.precio summary{cursor:pointer;font-weight:700}
+.post{margin-bottom:18px}
+.post-cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.post-cab h3{font-size:1.1rem}
+.whatsapp{background:var(--qolle);color:#fff;width:100%;margin-top:6px}
+.avisos{border-radius:12px;padding:14px 16px;border:1.5px solid var(--maiz);background:transparent}
+.avisos ul{margin:.4rem 0 0;padding-left:1.2rem}
+.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metricas div{background:var(--surface);border-radius:12px;padding:12px}
+.metricas strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem}
+.metricas span{font-size:.9rem;color:var(--muted)}
+.nota{font-size:.92rem;color:var(--muted)}
+.etiqueta-demo{display:none;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:var(--surface);font-size:.95rem}
+.etiqueta-demo.visible{display:block}
+footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.resultado.visible{animation:entra .35s ease-out}@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="pallay" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1>Makiwan</h1>
+    <p>Saca una foto a tu producto. Te damos la ficha de venta en español, inglés y quechua, un precio sugerido y posts para tus redes.</p>
+  </header>
+
+  <section aria-labelledby="t1">
+    <h2 id="t1" class="step"><b>1</b> Tu producto</h2>
+    <label class="foto" id="zonaFoto">
+      <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" aria-label="Toma o elige una foto de tu producto">
+      <div class="vacio" id="fotoVacia">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>
+        <strong>Toca para tomar o elegir una foto</strong>
+        <span>Con buena luz y fondo liso sale mejor.</span>
+      </div>
+      <img id="fotoVista" alt="Foto de tu producto" hidden>
+    </label>
+  </section>
+
+  <section aria-labelledby="t2">
+    <h2 id="t2" class="step"><b>2</b> Cuéntanos un poco</h2>
+    <div class="fila">
+      <label class="campo">Tipo de producto
+        <select id="tipo">
+          <option>Textil</option><option>Cerámica</option><option>Platería</option><option>Tallado en madera</option><option>Bisutería</option><option>Otro</option>
+        </select>
+      </label>
+      <label class="campo">Material principal
+        <input type="text" id="material" placeholder="Lana de alpaca">
+      </label>
+    </div>
+    <div class="fila">
+      <label class="campo">Horas de trabajo
+        <input type="number" id="horas" min="0" step="0.5" inputmode="decimal" placeholder="12">
+      </label>
+      <label class="campo">Costo de materiales (S/)
+        <input type="number" id="costo" min="0" step="1" inputmode="decimal" placeholder="40">
+      </label>
+    </div>
+    <div class="fila">
+      <label class="campo">Valor de tu hora (S/)
+        <span>Lo decides tú.</span>
+        <input type="number" id="tarifa" min="0" step="1" inputmode="decimal" value="10">
+      </label>
+      <label class="campo">Tu nombre y comunidad
+        <span>Opcional.</span>
+        <input type="text" id="autor" placeholder="Rosa, Chinchero">
+      </label>
+    </div>
+    <button class="btn principal" id="crear">Crear mi vitrina</button>
+    <div class="acciones">
+      <button class="btn secundario chico" id="ejemplo">Ver un ejemplo</button>
+      <button class="btn secundario chico" id="detener" hidden>Detener</button>
+    </div>
+    <div class="estado" id="estado" role="status" aria-live="polite"></div>
+  </section>
+
+  <div class="resultado" id="resultado">
+    <section aria-labelledby="t3">
+      <h2 id="t3" class="step"><b>3</b> Tu ficha de venta</h2>
+      <div class="etiqueta-demo" id="etiquetaDemo">Resultado de ejemplo, sin IA. Úsalo solo para mostrar cómo se ve.</div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-lang="es">Español</button>
+        <button role="tab" aria-selected="false" data-lang="en">English</button>
+        <button role="tab" aria-selected="false" data-lang="qu">Runa simi</button>
+      </div>
+      <label class="campo">Nombre del producto
+        <input type="text" id="nombre" data-editable>
+      </label>
+      <label class="campo">Descripción
+        <textarea id="descripcion" data-editable></textarea>
+      </label>
+      <p class="nota">Puedes cambiar cualquier texto antes de publicarlo.</p>
+    </section>
+
+    <section aria-labelledby="t4">
+      <h2 id="t4" class="step"><b>4</b> Precio sugerido</h2>
+      <div class="precio">
+        <div class="monto" id="precioSugerido">S/ 0</div>
+        <div class="rango" id="precioRango"></div>
+        <details>
+          <summary>Cómo se calculó</summary>
+          <p id="precioCalculo"></p>
+          <p id="precioRazon"></p>
+        </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="t5">
+      <h2 id="t5" class="step"><b>5</b> Posts para tus redes</h2>
+      <div class="post">
+        <div class="post-cab"><h3>Instagram</h3><button class="btn secundario chico" data-copiar="postIg">Copiar</button></div>
+        <textarea id="postIg" data-editable></textarea>
+      </div>
+      <div class="post">
+        <div class="post-cab"><h3>Facebook</h3><button class="btn secundario chico" data-copiar="postFb">Copiar</button></div>
+        <textarea id="postFb" data-editable></textarea>
+      </div>
+      <div class="post">
+        <div class="post-cab"><h3>TikTok</h3><button class="btn secundario chico" data-copiar="postTt">Copiar</button></div>
+        <textarea id="postTt" data-editable></textarea>
+      </div>
+      <a class="btn whatsapp" id="whatsapp" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    </section>
+
+    <section aria-labelledby="t6" id="bloqueAvisos">
+      <div class="avisos">
+        <h2 id="t6" style="font-size:1.15rem;margin:0">Revisa antes de publicar</h2>
+        <ul id="avisos"></ul>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="t7">
+    <h2 id="t7">Métricas del prototipo</h2>
+    <div class="metricas">
+      <div><strong id="mFichas">0</strong><span>fichas creadas</span></div>
+      <div><strong id="mTiempo">–</strong><span>segundos promedio con IA</span></div>
+      <div><strong id="mEdiciones">–</strong><span>textos editados por ficha</span></div>
+    </div>
+    <div class="acciones">
+      <button class="btn secundario chico" id="copiarMetricas">Copiar métricas</button>
+      <button class="btn secundario chico" id="borrarMetricas">Borrar métricas</button>
+    </div>
+    <p class="nota">Se guardan solo en este navegador. Úsalas en la sección 8 del informe.</p>
+  </section>
+
+  <footer>Makiwan, “con las manos” en quechua. Prototipo del curso de Emprendimiento e Innovación, UNSAAC 2026-II. Frontend HTML/JS + backend FastAPI.</footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let foto = null, datos = null, idioma = 'es', ctl = null, fichaActual = null, editados = new Set(), esDemo = false;
+
+  // ---------- métricas (localStorage) ----------
+  const CLAVE = 'makiwan-metricas';
+  const leerM = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch { return []; } };
+  const guardarM = m => { try { localStorage.setItem(CLAVE, JSON.stringify(m)); } catch {} };
+  function pintarM(){
+    const m = leerM();
+    $('mFichas').textContent = m.length;
+    if (!m.length){ $('mTiempo').textContent = '–'; $('mEdiciones').textContent = '–'; return; }
+    const prom = (a) => a.reduce((s,x)=>s+x,0)/a.length;
+    $('mTiempo').textContent = prom(m.map(x=>x.segundos)).toFixed(1);
+    $('mEdiciones').textContent = prom(m.map(x=>x.ediciones||0)).toFixed(1);
+  }
+  function cerrarFicha(){
+    if (fichaActual && !esDemo){
+      const m = leerM(); const i = m.findIndex(x => x.id === fichaActual);
+      if (i >= 0){ m[i].ediciones = editados.size; guardarM(m); }
+    }
+    pintarM();
+  }
+  pintarM();
+
+  // ---------- foto ----------
+  $('foto').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    foto = await reducir(f);
+    const url = URL.createObjectURL(foto);
+    $('fotoVista').src = url; $('fotoVista').hidden = false; $('fotoVacia').hidden = true;
+  });
+  function reducir(file){
+    return new Promise(res => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(b => res(b || file), 'image/jpeg', 0.85);
+      };
+      img.onerror = () => res(file);
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  // ---------- estado ----------
+  function estado(msg, error){
+    const e = $('estado'); e.textContent = msg; e.className = 'estado visible' + (error ? ' error' : '');
+  }
+  function limpiarEstado(){ $('estado').className = 'estado'; }
+
+  // ---------- precio ----------
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+  function calcularPrecio(factor){
+    const horas = num('horas'), costo = num('costo'), tarifa = num('tarifa');
+    const base = costo + horas*tarifa;
+    const f = Math.min(1.6, Math.max(0.8, Number(factor) || 1));
+    const sug = Math.round(base*f);
+    return { base, f, sug, min: Math.round(sug*0.85), max: Math.round(sug*1.15), horas, costo, tarifa };
+  }
+
+  // ---------- IA (backend FastAPI) ----------
+  $('crear').addEventListener('click', async () => {
+    cerrarFicha();
+    if (!foto){ estado('Primero toma o elige una foto de tu producto.', true); $('foto').focus(); return; }
+    $('crear').disabled = true; $('detener').hidden = false;
+    ctl = new AbortController();
+    const t0 = performance.now();
+    const reloj = setInterval(() => estado(`Analizando tu producto… ${((performance.now()-t0)/1000).toFixed(0)} s`), 500);
+    estado('Analizando tu producto…');
+    try {
+      const fd = new FormData();
+      fd.append('foto', foto, 'foto.jpg');
+      fd.append('tipo', $('tipo').value);
+      fd.append('material', $('material').value.trim());
+      fd.append('horas', num('horas'));
+      fd.append('costo', num('costo'));
+      fd.append('tarifa', num('tarifa'));
+      fd.append('autor', $('autor').value.trim());
+      const res = await fetch('/api/generar', { method: 'POST', body: fd, signal: ctl.signal });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok) throw { mensaje: r.detail || 'No se pudo generar la ficha.' };
+      if (!r.ficha || !r.ficha.nombre || !r.ficha.descripcion) throw { mensaje: 'La respuesta de la IA llegó incompleta. Intenta otra vez.' };
+      const segundos = (performance.now()-t0)/1000;
+      esDemo = r.proveedor === 'demo';
+      mostrar(r.ficha, r.precio);
+      fichaActual = String(Date.now());
+      const m = leerM(); m.push({ id: fichaActual, segundos: +segundos.toFixed(1), ediciones: 0, tipo: $('tipo').value, fecha: new Date().toISOString() }); guardarM(m); pintarM();
+      estado(`Listo en ${segundos.toFixed(1)} segundos.`);
+    } catch (e) {
+      const cancelado = e && e.name === 'AbortError';
+      estado(cancelado ? 'Detuviste la creación.' : (e && e.mensaje) || 'No se pudo conectar con el servidor. Revisa que esté encendido.', !cancelado);
+    } finally {
+      clearInterval(reloj);
+      $('crear').disabled = false; $('detener').hidden = true;
+    }
+  });
+  $('detener').addEventListener('click', () => ctl && ctl.abort());
+
+  // ---------- ejemplo (sin IA) ----------
+  const EJEMPLO = {
+    nombre: { es: 'Chullo de alpaca tejido a mano', en: 'Hand-knitted alpaca chullo hat', qu: 'Makiwan awasqa alpaka chullu' },
+    descripcion: {
+      es: 'Chullo tejido a mano con lana de alpaca, con diseños geométricos en rojo, azul y amarillo. Abriga y es suave al tacto. Cada pieza es única: los colores y figuras pueden variar ligeramente.',
+      en: 'Hand-knitted chullo hat made with alpaca wool, featuring geometric patterns in red, blue and yellow. Warm and soft to the touch. Each piece is unique: colours and patterns may vary slightly.',
+      qu: 'Kay chulluqa alpaka millwamanta makiwan awasqa. Puka, anqas, q’illu llimp’iyuq. Q’uñi, llamp’u. Sapanka chullu hukniraq.'
+    },
+    factor_precio: 1.2,
+    razon_precio: 'Los diseños geométricos y la lana de alpaca justifican un ajuste sobre el precio base.',
+    posts: {
+      instagram: 'Tejido a mano en Cusco con lana de alpaca 🧶 Cada chullo es único. / Hand-knitted in Cusco with alpaca wool. Each one is unique.\n#Cusco #HechoAMano #Alpaca #Handmade #Peru',
+      facebook: 'Nuevo chullo de alpaca tejido a mano. Abriga, es suave y cada diseño es único. Escríbeme por WhatsApp para pedidos y envíos.',
+      tiktok: 'De mis manos a tu cabeza 🧶 Chullo de alpaca hecho en Cusco #Cusco #Handmade #Alpaca'
+    },
+    advertencias: ['Ejemplo fijo: el texto en quechua debe revisarlo un hablante nativo.', 'Confirma que el material sea 100 % alpaca antes de publicarlo.']
+  };
+  $('ejemplo').addEventListener('click', () => {
+    cerrarFicha();
+    if (!$('horas').value) $('horas').value = 12;
+    if (!$('costo').value) $('costo').value = 40;
+    esDemo = true; fichaActual = null;
+    mostrar(EJEMPLO);
+    estado('Mostrando un ejemplo fijo. Para tu propio producto, sube una foto y toca “Crear mi vitrina”.');
+  });
+
+  // ---------- mostrar ----------
+  function mostrar(r, precioServidor){
+    datos = JSON.parse(JSON.stringify(r));
+    editados = new Set();
+    $('etiquetaDemo').classList.toggle('visible', esDemo);
+    idioma = 'es'; marcarTab();
+    pintarIdioma();
+    const p = precioServidor ? { base: precioServidor.base, f: precioServidor.factor, sug: precioServidor.sugerido, min: precioServidor.minimo, max: precioServidor.maximo, horas: precioServidor.horas, costo: precioServidor.costo, tarifa: precioServidor.tarifa } : calcularPrecio(r.factor_precio);
+    $('precioSugerido').textContent = `S/ ${p.sug}`;
+    $('precioRango').textContent = `Rango sugerido: S/ ${p.min} a S/ ${p.max}`;
+    $('precioCalculo').textContent = `Precio base: S/ ${p.costo} de materiales + ${p.horas} h × S/ ${p.tarifa} = S/ ${p.base.toFixed(0)}. Ajuste de la IA: × ${p.f.toFixed(2)}.`;
+    $('precioRazon').textContent = r.razon_precio || '';
+    if (p.base === 0) $('precioRango').textContent = 'Completa horas y costo de materiales para calcular el precio.';
+    $('postIg').value = r.posts?.instagram || '';
+    $('postFb').value = r.posts?.facebook || '';
+    $('postTt').value = r.posts?.tiktok || '';
+    const av = Array.isArray(r.advertencias) ? r.advertencias.filter(Boolean) : [];
+    $('avisos').innerHTML = '';
+    av.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('avisos').append(li); });
+    $('bloqueAvisos').hidden = !av.length;
+    actualizarWhatsapp();
+    $('resultado').classList.add('visible');
+    $('t3').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function pintarIdioma(){
+    $('nombre').value = datos?.nombre?.[idioma] || '';
+    $('descripcion').value = datos?.descripcion?.[idioma] || '';
+  }
+  function marcarTab(){
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.lang === idioma)));
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    idioma = b.dataset.lang; marcarTab(); pintarIdioma();
+  }));
+
+  // ediciones
+  $('nombre').addEventListener('input', () => { if (datos){ datos.nombre[idioma] = $('nombre').value; editados.add('nombre-'+idioma); actualizarWhatsapp(); } });
+  $('descripcion').addEventListener('input', () => { if (datos){ datos.descripcion[idioma] = $('descripcion').value; editados.add('desc-'+idioma); actualizarWhatsapp(); } });
+  ['postIg','postFb','postTt'].forEach(id => $(id).addEventListener('input', () => editados.add(id)));
+
+  function actualizarWhatsapp(){
+    if (!datos) return;
+    const p = $('precioSugerido').textContent;
+    const txt = `${datos.nombre.es}\n\n${datos.descripcion.es}\n\nPrecio: ${p}\n\n${datos.nombre.en}\n${datos.descripcion.en}`;
+    $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+  }
+
+  // copiar
+  async function copiar(texto, boton){
+    let ok = false;
+    try { await navigator.clipboard.writeText(texto); ok = true; } catch {
+      const t = document.createElement('textarea'); t.value = texto; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch {} t.remove();
+    }
+    const antes = boton.textContent; boton.textContent = ok ? 'Copiado' : 'No se pudo copiar';
+    setTimeout(() => boton.textContent = antes, 1600);
+  }
+  document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', () => copiar($(b.dataset.copiar).value, b)));
+
+  $('copiarMetricas').addEventListener('click', e => {
+    cerrarFicha();
+    const m = leerM();
+    const filas = m.map((x,i) => `${i+1}\t${x.tipo}\t${x.segundos}\t${x.ediciones||0}`).join('\n');
+    copiar(`Ficha\tTipo\tSegundos\tTextos editados\n${filas}\n\nFichas: ${m.length}\nTiempo promedio (s): ${$('mTiempo').textContent}\nEdiciones promedio: ${$('mEdiciones').textContent}`, e.currentTarget);
+  });
+  $('borrarMetricas').addEventListener('click', () => {
+    if (confirm('¿Borrar todas las métricas guardadas en este navegador?')){ guardarM([]); fichaActual = null; pintarM(); }
+  });
+  document.addEventListener('input', e => { if (e.target.matches('[data-editable]')) setTimeout(cerrarFicha, 0); });
+  window.addEventListener('pagehide', cerrarFicha);
+})();
+</script>
+</body>
+</html>
