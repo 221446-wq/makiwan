@@ -1,3 +1,13 @@
+---
+title: Makiwan
+emoji: 🧶
+colorFrom: red
+colorTo: yellow
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Makiwan – Vitrina IA para artesanos de Cusco
 
 Prototipo funcional del proyecto final de Emprendimiento e Innovación 2026-II (UNSAAC).
@@ -70,6 +80,10 @@ En Render (render.com): New → Web Service → conecta tu repositorio de GitHub
 - Build command: `pip install -r requirements.txt`
 - Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 - Environment: agrega `PROVIDER=gemini` y `GEMINI_API_KEY=tu_clave`
+
+**Alternativa: Hugging Face Spaces** (gratis, sin tarjeta). Crea un Space con SDK *Docker*,
+sube `Dockerfile`, `README.md`, `requirements.txt` y la carpeta `app/`, y en
+*Settings → Variables and secrets* agrega el secreto `GEMINI_API_KEY`.
 
 Nunca subas el archivo `.env` a GitHub (ya está en `.gitignore`).
 

@@ -26,7 +26,7 @@ GEMINI_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip()
 # Modelos de respaldo separados por comas (se usan si el principal está saturado)
 GEMINI_FALLBACK = [m.strip() for m in os.getenv("GEMINI_FALLBACK", "gemini-3.8-flash,gemini-3.5-flash-lite").split(",")]
-DB = BASE.parent / "makiwan.db"
+DB = Path(os.getenv("DB_PATH", str(BASE.parent / "makiwan.db")))
 
 TIPOS_IMAGEN = {"image/jpeg", "image/png", "image/webp"}
 MAX_BYTES = 5 * 1024 * 1024
@@ -175,17 +175,23 @@ async def generar(
               "minimo": round(sugerido * (1 - RANGO)), "maximo": round(sugerido * (1 + RANGO)),
               "costo": costo, "horas": horas, "tarifa": tarifa}
 
-    with db() as con:
-        con.execute("INSERT INTO fichas (fecha, tipo, proveedor, segundos, factor, precio) VALUES (?,?,?,?,?,?)",
-                    (datetime.now(timezone.utc).isoformat(), tipo, PROVIDER, segundos, factor, sugerido))
+    try:
+        with db() as con:
+            con.execute("INSERT INTO fichas (fecha, tipo, proveedor, segundos, factor, precio) VALUES (?,?,?,?,?,?)",
+                        (datetime.now(timezone.utc).isoformat(), tipo, PROVIDER, segundos, factor, sugerido))
+    except sqlite3.Error:
+        pass  # si el servidor no deja guardar, la ficha igual se entrega
 
     return {"ficha": ficha, "precio": precio, "segundos": segundos, "proveedor": PROVIDER}
 
 
 @app.get("/api/metricas")
 def metricas():
-    with db() as con:
-        n, prom = con.execute("SELECT COUNT(*), AVG(segundos) FROM fichas").fetchone()
+    try:
+        with db() as con:
+            n, prom = con.execute("SELECT COUNT(*), AVG(segundos) FROM fichas").fetchone()
+    except sqlite3.Error:
+        n, prom = 0, 0
     return {"fichas": n, "segundos_promedio": round(prom or 0, 1), "proveedor": PROVIDER}
 
 
