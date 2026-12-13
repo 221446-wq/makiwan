@@ -11,16 +11,18 @@
   :root:not([data-theme="light"]){
     --bg:#171412; --surface:#221e1b; --ink:#f2ede8; --muted:#b5aca5; --line:#3a3330;
     --grana:#e0566f; --grana-ink:#1a0b0f; --anil:#8db3e2; --maiz:#e8b54b; --qolle:#9dbb82;
-    --focus:#8db3e2; color-scheme: dark;
+    --focus:#8db3e2; color-scheme: dark; --wa-ink:#13200b;
   }
 }
 :root[data-theme="dark"]{
+  --wa-ink:#13200b;
   --bg:#171412; --surface:#221e1b; --ink:#f2ede8; --muted:#b5aca5; --line:#3a3330;
   --grana:#e0566f; --grana-ink:#1a0b0f; --anil:#8db3e2; --maiz:#e8b54b; --qolle:#9dbb82;
   --focus:#8db3e2; color-scheme: dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none !important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.5}
 h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0}
 .pallay{height:22px;background:
@@ -43,7 +45,7 @@ h2{font-size:1.45rem;font-weight:600;margin-bottom:12px}
 .foto img{display:block;width:100%;max-height:380px;object-fit:contain;background:var(--surface)}
 label.campo{display:block;margin-bottom:14px;font-weight:700}
 label.campo span{display:block;font-weight:400;color:var(--muted);font-size:.95rem}
-input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:6px;font-weight:400}
 textarea{min-height:120px;resize:vertical;line-height:1.45}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -71,7 +73,7 @@ button,.btn{font:inherit;font-weight:700;border-radius:12px;padding:16px 20px;bo
 .post{margin-bottom:18px}
 .post-cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .post-cab h3{font-size:1.1rem}
-.whatsapp{background:var(--qolle);color:#fff;width:100%;margin-top:6px}
+.whatsapp{background:var(--qolle);color:var(--wa-ink,#fff);width:100%;margin-top:6px}
 .avisos{border-radius:12px;padding:14px 16px;border:1.5px solid var(--maiz);background:transparent}
 .avisos ul{margin:.4rem 0 0;padding-left:1.2rem}
 .metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -113,10 +115,10 @@ footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
 .decision{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;font-weight:800;color:var(--grana);text-transform:capitalize}
 .wrap.ancho{max-width:760px}
 /* ---------- mis vitrinas ---------- */
-.vitrinas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vitrinas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .vitrinas li{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:12px;padding:10px}
 .vitrinas li.nota{background:none;padding:0}
 .vitrinas img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
 .vitrinas li>div{flex:1;min-width:0}
-.vitrinas strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vitrinas strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 .vitrinas span{font-size:.9rem;color:var(--muted)}
