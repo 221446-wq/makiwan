@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratorio Design Thinking – Makiwan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="pallay" aria-hidden="true"></div>
+<div class="wrap ancho">
+  <header>
+    <h1>Makiwan</h1>
+    <p>Laboratorio Design Thinking: la IA te ayuda en cada fase, del primer contacto con los artesanos hasta el análisis de las pruebas.</p>
+    <nav class="nav" aria-label="Secciones">
+      <a href="/">Crear vitrina</a>
+      <a href="laboratorio.html" aria-current="page">Laboratorio Design Thinking</a>
+    </nav>
+  </header>
+
+  <!-- 1 EMPATIZAR -->
+  <section aria-labelledby="f1">
+    <h2 id="f1" class="step"><b>1</b> Empatizar</h2>
+    <p class="fase-intro">Pega tus notas de entrevistas u observaciones a artesanos (o la transcripción de un audio). La IA arma el mapa de empatía y saca los hallazgos clave.</p>
+    <label class="campo">Notas de campo
+      <textarea id="in-empatizar" data-guardar placeholder="Entrevista 1 – Rosa, tejedora de Chinchero: “Los turistas me piden fotos por WhatsApp pero no sé qué escribirles en inglés…”"></textarea>
+    </label>
+    <button class="btn principal" data-fase="empatizar">Analizar con IA</button>
+    <div class="estado" id="estado-empatizar" role="status" aria-live="polite"></div>
+    <div class="salida" id="out-empatizar"></div>
+  </section>
+
+  <!-- 2 DEFINIR -->
+  <section aria-labelledby="f2">
+    <h2 id="f2" class="step"><b>2</b> Definir</h2>
+    <p class="fase-intro">Con los hallazgos de la fase anterior, la IA propone el punto de vista del usuario y preguntas “¿Cómo podríamos…?”.</p>
+    <label class="campo">Hallazgos (insights)
+      <textarea id="in-definir" data-guardar placeholder="Se llenan solos con el botón “Usar en Definir”, o escríbelos aquí."></textarea>
+    </label>
+    <button class="btn principal" data-fase="definir">Definir el reto con IA</button>
+    <div class="estado" id="estado-definir" role="status" aria-live="polite"></div>
+    <div class="salida" id="out-definir"></div>
+  </section>
+
+  <!-- 3 IDEAR -->
+  <section aria-labelledby="f3">
+    <h2 id="f3" class="step"><b>3</b> Idear</h2>
+    <p class="fase-intro">La IA genera ideas con lluvia de ideas y SCAMPER, y las ordena en una matriz de impacto y viabilidad. La decisión final es del equipo.</p>
+    <label class="campo">Reto “¿Cómo podríamos…?”
+      <textarea id="in-idear" data-guardar placeholder="¿Cómo podríamos ayudar a los artesanos de Cusco a vender en línea sin saber inglés ni marketing?"></textarea>
+    </label>
+    <button class="btn principal" data-fase="idear">Generar ideas con IA</button>
+    <div class="estado" id="estado-idear" role="status" aria-live="polite"></div>
+    <div class="salida" id="out-idear"></div>
+  </section>
+
+  <!-- 4 PROTOTIPAR -->
+  <section aria-labelledby="f4">
+    <h2 id="f4" class="step"><b>4</b> Prototipar</h2>
+    <p class="fase-intro">El prototipo es la propia app: la IA multimodal mira la foto del producto y crea la ficha en español, inglés y quechua, el precio sugerido y los posts.</p>
+    <a class="btn principal" href="/">Abrir el prototipo</a>
+  </section>
+
+  <!-- 5 TESTEAR -->
+  <section aria-labelledby="f5">
+    <h2 id="f5" class="step"><b>5</b> Testear</h2>
+    <p class="fase-intro">Cada persona que prueba la app deja su opinión al final de la ficha. Aquí ves los resultados reales y la IA los analiza con el ciclo Crear–Medir–Aprender.</p>
+    <div class="metricas" id="resMetricas">
+      <div><strong id="rOpiniones">–</strong><span>opiniones</span></div>
+      <div><strong id="rUtilidad">–</strong><span>utilidad promedio (1 a 5)</span></div>
+      <div><strong id="rAhorro">–</strong><span>tiempo ahorrado</span></div>
+    </div>
+    <p id="rDetalle" class="nota"></p>
+    <div class="acciones">
+      <button class="btn secundario chico" id="actualizar">Actualizar</button>
+      <button class="btn secundario chico" id="copiarResultados">Copiar tabla para el informe</button>
+    </div>
+    <label class="campo" style="margin-top:16px">Notas del equipo sobre las pruebas (opcional)
+      <textarea id="in-testear" data-guardar placeholder="Lo que observaron mientras los usuarios usaban la app."></textarea>
+    </label>
+    <button class="btn principal" data-fase="testear">Analizar resultados con IA</button>
+    <div class="estado" id="estado-testear" role="status" aria-live="polite"></div>
+    <div class="salida" id="out-testear"></div>
+  </section>
+
+  <footer>Makiwan, “con las manos” en quechua. Prototipo del curso de Emprendimiento e Innovación, UNSAAC 2026-II. La IA propone; el equipo valida con los artesanos y decide.</footer>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const CLAVE = 'makiwan-laboratorio';
+  const guardado = (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { return {}; } })();
+  const persistir = () => { try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch {} };
+
+  // ---------- helpers de DOM (sin innerHTML: el texto de la IA se muestra como texto) ----------
+  function el(tag, props, ...hijos){
+    const n = document.createElement(tag);
+    if (props) for (const [k,v] of Object.entries(props)) { if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); }
+    for (const h of hijos.flat()) if (h != null && h !== false) n.append(h instanceof Node ? h : String(h));
+    return n;
+  }
+  const lista = xs => { const a = (Array.isArray(xs) ? xs : []).filter(Boolean); return a.length ? el('ul', null, a.map(x => el('li', null, x))) : el('p', { class: 'nota' }, '—'); };
+  const bloque = (titulo, ...contenido) => [el('h3', null, titulo), ...contenido];
+  const avisos = xs => { const a = (Array.isArray(xs) ? xs : []).filter(Boolean); return a.length ? el('div', { class: 'avisos', style: 'margin-top:16px' }, el('strong', null, 'Revisa antes de usar'), lista(a)) : null; };
+  function boton(texto, destino, valor){
+    return el('button', { class: 'btn secundario chico', type: 'button', onclick: () => {
+      $(destino).value = valor; guardado[destino] = valor; persistir();
+      $(destino).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      $(destino).focus({ preventScroll: true });
+    } }, texto);
+  }
+
+  // ---------- render de cada fase ----------
+  const RENDER = {
+    empatizar(r){
+      const m = r.mapa || {};
+      return [
+        el('h3', null, 'Mapa de empatía'),
+        el('div', { class: 'cuadrantes' },
+          ['piensa','siente','dice','hace'].map(k => el('div', null, el('h3', null, k[0].toUpperCase()+k.slice(1)), lista(m[k])))),
+        ...bloque('Dolores', lista(r.dolores)),
+        ...bloque('Ganancias que busca', lista(r.ganancias)),
+        ...bloque('Hallazgos clave (insights)', lista(r.insights)),
+        ...bloque('Citas textuales', lista(r.citas)),
+        el('div', { class: 'acciones' }, boton('Usar en Definir', 'in-definir', (r.insights || []).map(x => '- ' + x).join('\n'))),
+        avisos(r.advertencias),
+      ];
+    },
+    definir(r){
+      const hmw = Array.isArray(r.como_podriamos) ? r.como_podriamos.filter(Boolean) : [];
+      return [
+        ...bloque('Punto de vista', el('p', null, r.pov || '—')),
+        el('table', { class: 'tabla' }, el('tbody', null,
+          el('tr', null, el('th', null, 'Usuario'), el('td', null, r.usuario || '—')),
+          el('tr', null, el('th', null, 'Necesita'), el('td', null, r.necesidad || '—')),
+          el('tr', null, el('th', null, 'Porque'), el('td', null, r.porque || '—')))),
+        el('h3', null, '¿Cómo podríamos…?'),
+        hmw.length ? el('ul', null, hmw.map(q => el('li', null, q, ' ', boton('Usar en Idear', 'in-idear', q)))) : el('p', { class: 'nota' }, '—'),
+        avisos(r.advertencias),
+      ];
+    },
+    idear(r){
+      const ideas = (Array.isArray(r.ideas) ? r.ideas : []).map(i => ({ ...i, impacto: +i.impacto || 0, viabilidad: +i.viabilidad || 0 }))
+        .sort((a,b) => b.impacto*b.viabilidad - a.impacto*a.viabilidad);
+      return [
+        el('h3', null, 'Matriz de impacto y viabilidad'),
+        el('table', { class: 'tabla' },
+          el('thead', null, el('tr', null, el('th', null, 'Idea'), el('th', null, 'Técnica'), el('th', { class: 'num' }, 'Impacto'), el('th', { class: 'num' }, 'Viabilidad'), el('th', { class: 'num' }, 'Puntaje'))),
+          el('tbody', null, ideas.map(i => el('tr', null,
+            el('td', null, el('strong', null, i.titulo || ''), el('br'), i.descripcion || ''),
+            el('td', null, el('span', { class: 'chip' }, i.tecnica || '—')),
+            el('td', { class: 'num' }, i.impacto), el('td', { class: 'num' }, i.viabilidad), el('td', { class: 'num' }, i.impacto*i.viabilidad))))),
+        ...bloque('Recomendada para el MVP', el('p', null, el('strong', null, r.recomendada || '—'), r.razon ? ' — ' + r.razon : '')),
+        avisos(r.advertencias),
+      ];
+    },
+    testear(r){
+      const probs = Array.isArray(r.problemas) ? r.problemas : [];
+      return [
+        ...bloque('Decisión sugerida', el('div', { class: 'decision' }, r.decision || '—'), el('p', null, r.razon || '')),
+        ...bloque('Resumen', el('p', null, r.resumen || '—')),
+        ...bloque('Lo que funcionó', lista(r.positivos)),
+        el('h3', null, 'Problemas y mejoras'),
+        probs.length ? el('table', { class: 'tabla' },
+          el('thead', null, el('tr', null, el('th', null, 'Problema'), el('th', null, 'Frecuencia'), el('th', null, 'Mejora propuesta'))),
+          el('tbody', null, probs.map(p => el('tr', null, el('td', null, p.problema || ''), el('td', null, p.frecuencia || ''), el('td', null, p.mejora || ''))))) : el('p', { class: 'nota' }, '—'),
+        ...bloque('Próximos experimentos', lista(r.proximos_experimentos)),
+        avisos(r.advertencias),
+      ];
+    },
+  };
+
+  function pintar(fase, r, segundos){
+    const out = $('out-' + fase); out.replaceChildren(...RENDER[fase](r).filter(Boolean));
+    if (segundos != null) out.prepend(el('p', { class: 'nota' }, `Generado por IA en ${segundos} s. Es una propuesta: valídala con los artesanos.`));
+  }
+
+  // ---------- llamadas ----------
+  document.querySelectorAll('[data-fase]').forEach(b => b.addEventListener('click', async () => {
+    const fase = b.dataset.fase, est = $('estado-' + fase);
+    b.disabled = true; est.className = 'estado visible'; est.textContent = 'La IA está analizando…';
+    try {
+      const res = await fetch('/api/fase/' + fase, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: $('in-' + fase).value }) });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(r.detail || 'No se pudo completar el análisis.');
+      pintar(fase, r.resultado, r.segundos);
+      guardado['out-' + fase] = r.resultado; persistir();
+      est.className = 'estado';
+    } catch (e) {
+      est.className = 'estado visible error';
+      est.textContent = e.message && e.message !== 'Failed to fetch' ? e.message : 'No se pudo conectar con el servidor.';
+    } finally { b.disabled = false; }
+  }));
+
+  // ---------- guardar lo escrito ----------
+  document.querySelectorAll('[data-guardar]').forEach(t => {
+    if (guardado[t.id]) t.value = guardado[t.id];
+    t.addEventListener('input', () => { guardado[t.id] = t.value; persistir(); });
+  });
+  Object.keys(RENDER).forEach(f => { if (guardado['out-' + f]) try { pintar(f, guardado['out-' + f]); } catch {} });
+
+  // ---------- resultados de las pruebas ----------
+  let ultimos = null;
+  async function cargarResultados(){
+    try {
+      const r = await (await fetch('/api/resultados')).json();
+      ultimos = r;
+      $('rOpiniones').textContent = r.opiniones;
+      $('rUtilidad').textContent = r.utilidad_promedio ?? '–';
+      $('rAhorro').textContent = r.ahorro_tiempo_pct != null ? r.ahorro_tiempo_pct + ' %' : '–';
+      const p = r.publicaria || {};
+      $('rDetalle').textContent = r.opiniones
+        ? `A mano: ${r.minutos_manual_promedio ?? '–'} min en promedio (lo que dicen los usuarios). Con Makiwan: ${r.minutos_total_promedio ?? '–'} min en total (la IA tarda ${r.segundos_ia_promedio ?? '–'} s; el resto es leer y editar). Textos editados por ficha: ${r.ediciones_promedio ?? '–'}. ¿La publicarían? Sí: ${p.si || 0} · Con cambios: ${p['con cambios'] || 0} · No: ${p.no || 0}.`
+        : 'Todavía no hay opiniones. Pide a artesanos o compañeros que creen una ficha y respondan “¿Te sirvió?”.';
+    } catch { $('rDetalle').textContent = 'No se pudieron cargar los resultados.'; }
+  }
+  $('actualizar').addEventListener('click', cargarResultados);
+  $('copiarResultados').addEventListener('click', async e => {
+    const b = e.currentTarget, antes = b.textContent;
+    if (!ultimos) await cargarResultados();
+    const filas = (ultimos?.filas || []).map((o,i) => [i+1, o.tipo, o.utilidad, o.minutos_manual, o.segundos_ia, +(o.segundos_total/60).toFixed(1), o.ediciones, o.publicaria, (o.comentario || '').replace(/\s+/g,' ')].join('\t'));
+    const txt = ['N°\tTipo\tUtilidad (1-5)\tMinutos a mano\tSegundos IA\tMinutos totales con Makiwan\tTextos editados\t¿Publicaría?\tComentario', ...filas, '',
+      `Opiniones: ${ultimos?.opiniones ?? 0}`, `Utilidad promedio: ${ultimos?.utilidad_promedio ?? '–'}`,
+      `Minutos a mano (promedio): ${ultimos?.minutos_manual_promedio ?? '–'}`, `Segundos de la IA (promedio): ${ultimos?.segundos_ia_promedio ?? '–'}`, `Minutos totales con Makiwan (promedio): ${ultimos?.minutos_total_promedio ?? '–'}`,
+      `Tiempo ahorrado: ${ultimos?.ahorro_tiempo_pct ?? '–'} %`].join('\n');
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; } catch { b.textContent = 'No se pudo copiar'; }
+    setTimeout(() => b.textContent = antes, 1600);
+  });
+  cargarResultados();
+})();
+</script>
+</body>
+</html>

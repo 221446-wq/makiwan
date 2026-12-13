@@ -18,6 +18,9 @@ inglés y quechua, un precio sugerido y posts para redes sociales.
 - **Backend:** FastAPI (Python), en `app/main.py`
 - **IA:** Gemini (tiene plan gratuito)
 - **Métricas:** SQLite (`makiwan.db`) y el panel "Métricas del prototipo" de la página
+- **Laboratorio Design Thinking** (`/laboratorio.html`): asistentes de IA para Empatizar
+  (mapa de empatía), Definir (punto de vista y "¿Cómo podríamos…?"), Idear (SCAMPER y matriz
+  impacto/viabilidad) y Testear (análisis de opiniones con Crear–Medir–Aprender)
 
 ## 1. Instalar (una sola vez)
 
@@ -69,6 +72,9 @@ Sin HTTPS, elige la foto desde la galería; con Render (paso 5) también funcion
 | --- | --- | --- |
 | POST | `/api/generar` | Recibe `foto` + `tipo`, `material`, `horas`, `costo`, `tarifa`, `autor`; devuelve ficha, precio y tiempo |
 | GET | `/api/metricas` | Número de fichas y tiempo promedio de generación |
+| POST | `/api/opinion` | Guarda la opinión de quien probó la app (utilidad, minutos a mano, ¿publicaría?, comentario) |
+| GET | `/api/resultados` | Resumen de las pruebas: tiempo a mano vs. con Makiwan, % de ahorro, utilidad |
+| POST | `/api/fase/{fase}` | Asistente de IA para `empatizar`, `definir`, `idear` o `testear` (recibe `{"texto": ...}`) |
 | GET | `/api/salud` | Verifica que el servidor esté activo |
 
 Documentación automática de la API: http://localhost:8000/docs
@@ -102,6 +108,9 @@ La IA no decide el precio sola: solo ajusta la base y explica por qué.
 - Prueba todo el día anterior con el internet de la universidad.
 - Ten de respaldo el botón **Ver un ejemplo** (funciona sin IA) y `PROVIDER=demo`.
 - Antes de las pruebas con usuarios toca **Borrar métricas**; al final, **Copiar métricas**.
+- Cada persona que pruebe la app debe responder **¿Te sirvió?** al final de la ficha. Los resultados
+  salen en *Laboratorio → Testear*; usa **Copiar tabla para el informe**.
+- Para empezar las pruebas desde cero, borra el archivo `makiwan.db` (con el servidor apagado).
 
 ## Privacidad
 

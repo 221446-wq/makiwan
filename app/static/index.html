@@ -7,93 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#ffffff; --surface:#f5f3f0; --ink:#1f1a17; --muted:#5d5550; --line:#dcd6cf;
-  --grana:#a3203a; --grana-ink:#ffffff; --anil:#1e3a5f; --maiz:#d99a1e; --qolle:#4f6b3a;
-  --focus:#1e3a5f;
-  color-scheme: light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#171412; --surface:#221e1b; --ink:#f2ede8; --muted:#b5aca5; --line:#3a3330;
-    --grana:#e0566f; --grana-ink:#1a0b0f; --anil:#8db3e2; --maiz:#e8b54b; --qolle:#9dbb82;
-    --focus:#8db3e2; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#171412; --surface:#221e1b; --ink:#f2ede8; --muted:#b5aca5; --line:#3a3330;
-  --grana:#e0566f; --grana-ink:#1a0b0f; --anil:#8db3e2; --maiz:#e8b54b; --qolle:#9dbb82;
-  --focus:#8db3e2; color-scheme: dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.5}
-h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0}
-.pallay{height:22px;background:
-  linear-gradient(135deg,var(--grana) 25%,transparent 25%) -11px 0/22px 22px,
-  linear-gradient(225deg,var(--grana) 25%,transparent 25%) -11px 0/22px 22px,
-  linear-gradient(315deg,var(--anil) 25%,transparent 25%) 0 0/22px 22px,
-  linear-gradient(45deg,var(--anil) 25%,var(--maiz) 25%) 0 0/22px 22px;}
-.wrap{max-width:600px;margin:0 auto;padding:24px 20px 56px}
-header h1{font-size:clamp(2.6rem,9vw,3.6rem);font-weight:800;letter-spacing:-.02em;color:var(--grana)}
-header p{margin:.4rem 0 0;font-size:1.15rem;color:var(--muted);max-width:32ch}
-section{margin-top:32px}
-h2{font-size:1.45rem;font-weight:600;margin-bottom:12px}
-.step{display:flex;gap:12px;align-items:baseline}
-.step b{font-family:"Bricolage Grotesque",sans-serif;color:var(--grana);font-size:1.45rem}
-.foto{display:block;border:2px dashed var(--line);border-radius:16px;background:var(--surface);min-height:220px;cursor:pointer;position:relative;overflow:hidden}
-.foto:focus-within{outline:3px solid var(--focus);outline-offset:3px}
-.foto input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.foto .vacio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:220px;padding:20px;text-align:center;color:var(--muted)}
-.foto .vacio strong{color:var(--ink);font-size:1.2rem}
-.foto img{display:block;width:100%;max-height:380px;object-fit:contain;background:var(--surface)}
-label.campo{display:block;margin-bottom:14px;font-weight:700}
-label.campo span{display:block;font-weight:400;color:var(--muted);font-size:.95rem}
-input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:6px}
-textarea{min-height:120px;resize:vertical;line-height:1.45}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:420px){.fila{grid-template-columns:1fr}}
-button,.btn{font:inherit;font-weight:700;border-radius:12px;padding:16px 20px;border:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.principal{background:var(--grana);color:var(--grana-ink);width:100%;font-size:1.2rem;min-height:60px}
-.principal:disabled{opacity:.55;cursor:not-allowed}
-.secundario{background:transparent;color:var(--ink);border-color:var(--line)}
-.chico{padding:8px 14px;font-size:.95rem;border-radius:10px}
-.acciones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.acciones .secundario{flex:1}
-.estado{margin-top:16px;padding:16px;border-radius:12px;background:var(--surface);display:none}
-.estado.visible{display:block}
-.estado.error{border-left:4px solid var(--grana)}
-.resultado{display:none}
-.resultado.visible{display:block}
-.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:14px}
-.tabs button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;margin-bottom:-2px;color:var(--muted)}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--grana)}
-.precio{border-radius:16px;padding:20px;background:var(--surface);border-left:6px solid var(--maiz)}
-.precio .monto{font-family:"Bricolage Grotesque",sans-serif;font-size:2.4rem;font-weight:800;line-height:1.1}
-.precio .rango{color:var(--muted);margin-top:4px}
-.precio details{margin-top:12px}
-.precio summary{cursor:pointer;font-weight:700}
-.post{margin-bottom:18px}
-.post-cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.post-cab h3{font-size:1.1rem}
-.whatsapp{background:var(--qolle);color:#fff;width:100%;margin-top:6px}
-.avisos{border-radius:12px;padding:14px 16px;border:1.5px solid var(--maiz);background:transparent}
-.avisos ul{margin:.4rem 0 0;padding-left:1.2rem}
-.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.metricas div{background:var(--surface);border-radius:12px;padding:12px}
-.metricas strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem}
-.metricas span{font-size:.9rem;color:var(--muted)}
-.nota{font-size:.92rem;color:var(--muted)}
-.etiqueta-demo{display:none;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:var(--surface);font-size:.95rem}
-.etiqueta-demo.visible{display:block}
-footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
-@media (prefers-reduced-motion:no-preference){.resultado.visible{animation:entra .35s ease-out}@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
-</style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <div class="pallay" aria-hidden="true"></div>
@@ -101,6 +15,10 @@ footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
   <header>
     <h1>Makiwan</h1>
     <p>Saca una foto a tu producto. Te damos la ficha de venta en español, inglés y quechua, un precio sugerido y posts para tus redes.</p>
+    <nav class="nav" aria-label="Secciones">
+      <a href="/" aria-current="page">Crear vitrina</a>
+      <a href="laboratorio.html">Laboratorio Design Thinking</a>
+    </nav>
   </header>
 
   <section aria-labelledby="t1">
@@ -208,6 +126,39 @@ footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
         <ul id="avisos"></ul>
       </div>
     </section>
+
+    <section aria-labelledby="t8" id="bloqueOpinion">
+      <h2 id="t8" class="step"><b>6</b> ¿Te sirvió?</h2>
+      <form class="opinion" id="formOpinion">
+        <fieldset>
+          <legend>¿Qué tan útil te pareció la ficha? (1 = nada, 5 = mucho)</legend>
+          <div class="escala">
+            <label><input type="radio" name="utilidad" value="1" required><span>1</span></label>
+            <label><input type="radio" name="utilidad" value="2"><span>2</span></label>
+            <label><input type="radio" name="utilidad" value="3"><span>3</span></label>
+            <label><input type="radio" name="utilidad" value="4"><span>4</span></label>
+            <label><input type="radio" name="utilidad" value="5"><span>5</span></label>
+          </div>
+        </fieldset>
+        <label class="campo">¿Cuántos minutos te tomaría escribir todo esto tú solo?
+          <span>Ficha en 3 idiomas, precio y posts. Un cálculo aproximado está bien.</span>
+          <input type="number" id="minutosManual" min="0" max="600" step="1" inputmode="numeric" placeholder="60">
+        </label>
+        <fieldset>
+          <legend>¿Publicarías esta ficha?</legend>
+          <div class="escala">
+            <label><input type="radio" name="publicaria" value="si" required><span>Sí</span></label>
+            <label><input type="radio" name="publicaria" value="con cambios"><span>Con cambios</span></label>
+            <label><input type="radio" name="publicaria" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+        <label class="campo">Comentario (opcional)
+          <textarea id="comentario" maxlength="1000" placeholder="¿Qué cambiarías? ¿Qué te gustó?"></textarea>
+        </label>
+        <button class="btn principal" type="submit">Enviar mi opinión</button>
+        <p class="nota" id="opinionEstado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </div>
 
   <section aria-labelledby="t7">
@@ -224,13 +175,13 @@ footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
     <p class="nota">Se guardan solo en este navegador. Úsalas en la sección 8 del informe.</p>
   </section>
 
-  <footer>Makiwan, “con las manos” en quechua. Prototipo del curso de Emprendimiento e Innovación, UNSAAC 2026-II. Frontend HTML/JS + backend FastAPI.</footer>
+  <footer>Makiwan, “con las manos” en quechua. Prototipo del curso de Emprendimiento e Innovación, UNSAAC 2026-II. Frontend HTML/JS + backend FastAPI. <a href="laboratorio.html">Laboratorio Design Thinking</a></footer>
 </div>
 
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  let foto = null, datos = null, idioma = 'es', ctl = null, fichaActual = null, editados = new Set(), esDemo = false;
+  let foto = null, datos = null, idioma = 'es', ctl = null, fichaActual = null, editados = new Set(), esDemo = false, segundosActual = 0, inicioFicha = 0;
 
   // ---------- métricas (localStorage) ----------
   const CLAVE = 'makiwan-metricas';
@@ -315,6 +266,7 @@ footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
       if (!res.ok) throw { mensaje: r.detail || 'No se pudo generar la ficha.' };
       if (!r.ficha || !r.ficha.nombre || !r.ficha.descripcion) throw { mensaje: 'La respuesta de la IA llegó incompleta. Intenta otra vez.' };
       const segundos = (performance.now()-t0)/1000;
+      segundosActual = +segundos.toFixed(1); inicioFicha = t0;
       esDemo = r.proveedor === 'demo';
       mostrar(r.ficha, r.precio);
       fichaActual = String(Date.now());
@@ -376,6 +328,9 @@ footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
     $('avisos').innerHTML = '';
     av.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('avisos').append(li); });
     $('bloqueAvisos').hidden = !av.length;
+    $('bloqueOpinion').hidden = esDemo;
+    $('formOpinion').reset(); $('opinionEstado').textContent = '';
+    $('formOpinion').querySelector('button').disabled = false;
     actualizarWhatsapp();
     $('resultado').classList.add('visible');
     $('t3').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -402,6 +357,30 @@ footer{margin-top:48px;font-size:.9rem;color:var(--muted)}
     const txt = `${datos.nombre.es}\n\n${datos.descripcion.es}\n\nPrecio: ${p}\n\n${datos.nombre.en}\n${datos.descripcion.en}`;
     $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
   }
+
+  // opinión (datos para la fase Testear)
+  $('formOpinion').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.currentTarget, boton = f.querySelector('button');
+    const cuerpo = {
+      tipo: $('tipo').value,
+      utilidad: +f.utilidad.value,
+      minutos_manual: Math.min(600, Math.max(0, parseFloat($('minutosManual').value) || 0)),
+      publicaria: f.publicaria.value,
+      segundos_ia: segundosActual,
+      segundos_total: inicioFicha ? Math.min(7200, Math.round((performance.now() - inicioFicha) / 1000)) : 0,
+      ediciones: editados.size,
+      comentario: $('comentario').value.trim(),
+    };
+    boton.disabled = true; $('opinionEstado').textContent = 'Enviando…';
+    try {
+      const res = await fetch('/api/opinion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+      if (!res.ok) throw 0;
+      $('opinionEstado').textContent = '¡Gracias! Tu opinión nos ayuda a mejorar Makiwan.';
+    } catch {
+      boton.disabled = false; $('opinionEstado').textContent = 'No se pudo enviar. Intenta otra vez.';
+    }
+  });
 
   // copiar
   async function copiar(texto, boton){
