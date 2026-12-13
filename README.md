@@ -21,6 +21,7 @@ inglés y quechua, un precio sugerido y posts para redes sociales.
 - **Laboratorio Design Thinking** (`/laboratorio.html`): asistentes de IA para Empatizar
   (mapa de empatía), Definir (punto de vista y "¿Cómo podríamos…?"), Idear (SCAMPER y matriz
   impacto/viabilidad) y Testear (análisis de opiniones con Crear–Medir–Aprender)
+- **Mis vitrinas:** las últimas 12 fichas quedan guardadas en el navegador del celular, con los cambios del artesano
 
 ## 1. Instalar (una sola vez)
 
